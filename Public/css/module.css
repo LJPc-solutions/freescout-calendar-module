@@ -135,3 +135,110 @@
     gap: 8px;
     color: #4f5d6b;
 }
+
+/* FreeScout 1.8.255+ native appearance. Keep the legacy palette on older core
+ * versions. Root-scoped FullCalendar variables also reach portaled popovers
+ * and drag mirrors. Leave the print palette unchanged. */
+@media not print {
+    html[data-fs-mode]:has(#ljpc-calendar-app) {
+        --fc-classic-background: var(--fs-surface);
+        --fc-classic-foreground: var(--fs-text);
+        --fc-classic-muted-foreground: var(--fs-text-muted);
+        --fc-classic-faint-foreground: var(--fs-text-muted);
+        --fc-classic-border: var(--fs-border);
+        --fc-classic-strong-border: var(--fs-border-strong);
+        --fc-classic-faint: var(--fs-surface-alt);
+        --fc-classic-muted: var(--fs-hover);
+        --fc-classic-strong: var(--fs-accent-soft);
+        --fc-classic-button: var(--fs-surface);
+        --fc-classic-button-border: var(--fs-border-strong);
+        --fc-classic-button-strong: var(--fs-accent-soft);
+        --fc-classic-button-strong-border: var(--fs-accent);
+        --fc-classic-button-outline: var(--fs-accent-ring);
+        --fc-classic-button-foreground: var(--fs-text);
+        --fc-classic-primary: var(--fs-accent);
+        --fc-classic-highlight: var(--fs-accent-soft);
+        --fc-classic-today: var(--fs-row-active);
+    }
+}
+
+html[data-fs-mode] .ljpc-calendar .ljpc-details dt,
+html[data-fs-mode] .ljpc-calendar .ljpc-loading {
+    color: var(--fs-text-muted);
+}
+
+html[data-fs-mode] .ljpc-calendar .ljpc-weekdays .btn.active {
+    background-color: var(--fs-accent);
+    border-color: var(--fs-accent);
+}
+
+html[data-fs-mode] .ljpc-calendar .ljpc-weekdays .btn:focus-within {
+    outline-color: var(--fs-accent);
+}
+
+html[data-fs-mode] .ljpc-settings .ljpc-type-card,
+html[data-fs-mode] .ljpc-settings .ljpc-action-form {
+    background-color: var(--fs-surface);
+    border-color: var(--fs-border);
+    color: var(--fs-text);
+}
+
+html[data-fs-mode] .ljpc-settings .ljpc-type-card:has(input:checked) {
+    border-color: var(--fs-accent);
+    box-shadow: 0 0 0 1px var(--fs-accent);
+}
+
+html[data-fs-mode] .ljpc-settings .ljpc-type-card:has(input:focus-visible),
+html[data-fs-mode] .ljpc-settings .ljpc-card-link:focus-visible:after {
+    outline-color: var(--fs-accent);
+}
+
+html[data-fs-mode] .ljpc-settings .ljpc-drag-handle,
+html[data-fs-mode] .ljpc-settings .ljpc-template-preview,
+html[data-fs-mode] .ljpc-settings .ljpc-type-text {
+    color: var(--fs-text-muted);
+}
+
+html[data-fs-mode] .ljpc-settings .ljpc-connect-action,
+html[data-fs-mode] .ljpc-settings .ljpc-pick-list .checkbox {
+    border-color: var(--fs-border);
+}
+
+html[data-fs-mode] .ljpc-settings .ljpc-swatch-none {
+    border-color: var(--fs-border-strong);
+}
+
+html[data-fs-mode] .ljpc-settings .ljpc-card-link,
+html[data-fs-mode] .dash-card-calendar .ljpc-dash-title {
+    color: var(--fs-text);
+}
+
+html[data-fs-mode].dm .ljpc-settings .ljpc-delete,
+html[data-fs-mode].dm .ljpc-settings .ljpc-calendar-card > .ljpc-sync-error {
+    color: #fca5a5;
+}
+
+html[data-fs-mode] .dash-card-calendar .ljpc-dash-meta,
+html[data-fs-mode] .ljpc-invite .ljpc-invite-heading,
+html[data-fs-mode] .ljpc-invite .ljpc-invite-details dt,
+html[data-fs-mode] .ljpc-invite .ljpc-invite-details del,
+html[data-fs-mode] .ljpc-invite .ljpc-invite-status,
+html[data-fs-mode] .ljpc-invite .ljpc-invite-answer {
+    color: var(--fs-text-muted);
+}
+
+html[data-fs-mode] .thread-attachments li.ljpc-invite {
+    background-color: var(--fs-surface);
+    border-color: var(--fs-border);
+    color: var(--fs-text);
+}
+
+html[data-fs-mode] .ljpc-invite .ljpc-invite-repeats {
+    background-color: var(--fs-surface-alt);
+    color: var(--fs-text-muted);
+}
+
+html[data-fs-mode].dm .ljpc-invite .ljpc-invite-warning {
+    background-color: var(--fs-note-bg);
+    color: var(--fs-text);
+}
